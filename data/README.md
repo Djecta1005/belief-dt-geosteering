@@ -1,0 +1,55 @@
+# Data
+
+**The data are not included in this repository. They are available from the authors on request.**
+
+Place the files you receive under `data/` as shown below, or keep them anywhere and point the code to them with
+`export GEOSTEERING_DT_DATA=/path/to/data`. Nothing in `data/` (except this file) is tracked by git.
+
+```
+data/
+├── iccs-sim/                      # needed by every script in scripts/sim/
+│   ├── gr1.csv                    # the type log: gamma ray (GR) against depth (md)
+│   ├── distribution.json          # kernel density of real dip changes, from which the simulator draws its geology
+│   └── dqn_best5.pth              # the trained DRL agent that, with its particle filter, generates the data
+├── expert-data/                   # needed by scripts/sim/04_evaluate_experts.py and the offline expert dataset
+│   └── geosteering-no-10000-geosteering-interpretations-and-decisions-47134fd/
+│       └── round1/
+│           ├── json/Player*.json             # each player's drilled path and interpretation snapshots
+│           └── interpretations_csv/*.csv     # the snapshots' interpretations and answer_round_1.csv (the truth)
+└── ddrl-data/                     # needed only by the offline pipeline (scripts/offline/)
+    └── decision_transformer_dataset_cleaned.pkl
+```
+
+## What each pipeline needs
+
+| Pipeline | Files |
+|---|---|
+| Simulator pipeline: build the dataset, train, evaluate (`scripts/sim/01`–`03`) | `iccs-sim/` |
+| Comparison with human experts (`scripts/sim/04_evaluate_experts.py`) | `iccs-sim/` and `expert-data/` |
+| Offline pipeline on the original DDRL dataset (`scripts/offline/`) | `ddrl-data/`, and `expert-data/` for `--dataset expert` |
+
+The simulator pipeline generates its own training data (`artifacts/processed/sim.npz`) from `iccs-sim/`; no
+recorded dataset is needed.
+
+## The expert data
+
+The expert data are the recorded decisions and interpretations of the participants in round 1 of the Geosteering
+World Cup 2021 (Alyaev et al., 2025, *10,000 Interpretations and Decisions from the Geosteering World Cup 2021*).
+Please cite that publication if you use them.
+
+## Particle-filter dynamics for the offline expert dataset
+
+The offline expert dataset with a particle-filter belief (`scripts/offline/01_prepare_data.py --dataset expert
+--expert-belief pf`) needs `artifacts/processed/kde_dynamics.npz`, extracted once from `distribution.json`:
+
+```python
+import json
+import numpy as np
+import scipy.stats as st
+
+d = json.load(open("data/iccs-sim/distribution.json"))
+kde = st.gaussian_kde(d["dataset"], bw_method=d["bw_method_factor"])
+np.savez_compressed("artifacts/processed/kde_dynamics.npz",
+                    delta=kde.resample(60000)[0].astype("float32"),
+                    zero_frac=np.float32(d["total_zeros"] / d["total_samples"]))
+```

@@ -1,0 +1,65 @@
+# One training run per line (arguments to scripts/sim/02_train.py), in priority order;
+# scripts/sim/train_queue.sh runs them. Each run is named <variant>_K<context>_h<heads>[tags]_s<seed>.
+# Table 3: four variants x four seeds (K = 20, 2 heads)
+--variant dt --seed 0
+--variant parallel --seed 0
+--variant coupled --seed 0
+--variant bottleneck --seed 0
+--variant dt --seed 1
+--variant parallel --seed 1
+--variant coupled --seed 1
+--variant bottleneck --seed 1
+--variant dt --seed 2
+--variant parallel --seed 2
+--variant coupled --seed 2
+--variant bottleneck --seed 2
+--variant dt --seed 3
+--variant parallel --seed 3
+--variant coupled --seed 3
+--variant bottleneck --seed 3
+# Context length (Sec. 6.2): the DT with K = 1, 5, 10 (K = 20 above)
+--variant dt --context 1 --seed 0
+--variant dt --context 5 --seed 0
+--variant dt --context 10 --seed 0
+--variant dt --context 1 --seed 1
+--variant dt --context 5 --seed 1
+--variant dt --context 10 --seed 1
+--variant dt --context 1 --seed 2
+--variant dt --context 5 --seed 2
+--variant dt --context 10 --seed 2
+--variant dt --context 1 --seed 3
+--variant dt --context 5 --seed 3
+--variant dt --context 10 --seed 3
+# Attention heads (Sec. 6.2): the DT with 4 heads (2 heads above)
+--variant dt --heads 4 --seed 0
+--variant dt --heads 4 --seed 1
+--variant dt --heads 4 --seed 2
+--variant dt --heads 4 --seed 3
+# Longer context (K = 29 = the whole well), and the belief learned from the particle filter's estimate
+# instead of the simulator's truth (labels with errors; no ground truth needed)
+--variant dt --context 29 --seed 0
+--variant dt --context 29 --seed 1
+--variant dt --context 29 --seed 2
+--variant dt --context 29 --seed 3
+--variant coupled --belief-target pf --seed 0
+--variant coupled --belief-target pf --seed 1
+--variant coupled --belief-target pf --seed 2
+--variant coupled --belief-target pf --seed 3
+# A consistent, decision-sufficient belief [d_base, dip], with and without correction-aware training (25% of
+# positions), 80 epochs (every earlier run's selected checkpoint fell within epoch 60)
+--variant coupled --belief-vars basedip --epochs 80 --seed 0
+--variant coupled --belief-vars basedip --epochs 80 --seed 1
+--variant coupled --belief-vars basedip --epochs 80 --seed 2
+--variant coupled --belief-vars basedip --epochs 80 --seed 3
+--variant bottleneck --belief-vars basedip --epochs 80 --seed 0
+--variant bottleneck --belief-vars basedip --epochs 80 --seed 1
+--variant bottleneck --belief-vars basedip --epochs 80 --seed 2
+--variant bottleneck --belief-vars basedip --epochs 80 --seed 3
+--variant coupled --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 0
+--variant coupled --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 1
+--variant coupled --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 2
+--variant coupled --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 3
+--variant bottleneck --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 0
+--variant bottleneck --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 1
+--variant bottleneck --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 2
+--variant bottleneck --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 3

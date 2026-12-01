@@ -1,0 +1,28 @@
+# --- environments / caches ---
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# --- data: not distributed with the code (see data/README.md) ---
+data/*
+!data/README.md
+
+# --- everything the scripts generate (datasets, checkpoints, results, logs, W&B) ---
+artifacts/
+wandb/
+*.pkl
+*.npz
+*.npy
+*.pt
+*.pth
+
+# --- editors ---
+.idea/
+.vscode/
+*.swp

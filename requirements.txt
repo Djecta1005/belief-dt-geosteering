@@ -1,0 +1,8 @@
+# The versions the results were produced with (Python 3.12). `pip install -e .` installs compatible versions instead.
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+torch==2.14.1
+# optional: training curves, tests
+wandb==0.31.0
+pytest==9.1.1
