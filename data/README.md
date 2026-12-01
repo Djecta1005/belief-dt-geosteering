@@ -1,8 +1,13 @@
 # Data
 
-**The data are not included in this repository. They are available from the authors on request.**
+The data are not included in this repository. They come from two places:
 
-Place the files you receive under `data/` as shown below, or keep them anywhere and point the code to them with
+| Data | Where | Goes in |
+|---|---|---|
+| DT data: the simulator files and the offline DDRL dataset | [Hugging Face, `hibatdjecta/geosteering-dt-data`](https://huggingface.co/datasets/hibatdjecta/geosteering-dt-data) (available on request) | `data/iccs-sim/`, `data/ddrl-data/` |
+| Expert data: Geosteering World Cup 2021 | [Zenodo, doi:10.5281/zenodo.15190744](https://doi.org/10.5281/zenodo.15190744) | `data/expert-data/` |
+
+Place the files under `data/` as shown below, or keep them anywhere and point the code to them with
 `export GEOSTEERING_DT_DATA=/path/to/data`. Nothing in `data/` (except this file) is tracked by git.
 
 ```
@@ -34,8 +39,9 @@ recorded dataset is needed.
 ## The expert data
 
 The expert data are the recorded decisions and interpretations of the participants in round 1 of the Geosteering
-World Cup 2021 (Alyaev et al., 2025, *10,000 Interpretations and Decisions from the Geosteering World Cup 2021*).
-Please cite that publication if you use them.
+World Cup 2021 (Alyaev et al., 2025, *10,000 Interpretations and Decisions from the Geosteering World Cup 2021*,
+[doi:10.5281/zenodo.15190744](https://doi.org/10.5281/zenodo.15190744)). Please cite that publication if you use
+them.
 
 ## Particle-filter dynamics for the offline expert dataset
 
