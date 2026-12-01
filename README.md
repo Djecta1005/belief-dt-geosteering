@@ -1,11 +1,18 @@
-# Belief-Aware Decision Transformers for Geosteering
+# Belief-Aware Decision Transformers for Geosteering: Sequence Modeling under Geological Uncertainty and Offline-to-Online Adaptation
 
-Decision Transformers that learn to geosteer offline, from wells drilled by a reinforcement-learning agent with a
-particle filter, and that can carry an explicit **belief**: the predicted distances from the bit to the top and the
-base of the reservoir layer. Every model is evaluated **in closed loop**: it drills unseen wells itself in a 2-D
-geosteering simulator, and its reservoir contact ratio (RCR) counts the footage it actually keeps inside the layer.
+Hibat Errahmen Djecta<sup>1,2</sup>, Sergey Alyaev<sup>1</sup>, Kristian Fossum<sup>1</sup>,
+Reidar B. Bratvold<sup>2</sup>, Dan Sui<sup>2</sup>
 
-This repository contains:
+<sup>1</sup> NORCE Norwegian Research Centre AS, Bergen, Norway<br>
+<sup>2</sup> University of Stavanger, Stavanger, Norway
+
+The code of the paper above. Decision Transformers learn to geosteer offline, from wells drilled by a
+reinforcement-learning agent with a particle filter, and can carry an explicit **belief**: the predicted distances
+from the bit to the top and the base of the reservoir layer. Every model is evaluated **in closed loop**: it drills
+unseen wells itself in a 2-D geosteering simulator, and its reservoir contact ratio (RCR) counts the footage it
+actually keeps inside the layer.
+
+The repository contains:
 
 - a vectorised port of the 2-D geosteering simulator and its DRL + particle-filter agent (the *demonstrator*),
   verified against the original code;
@@ -283,8 +290,9 @@ The tests check the simulator port. Those that compare it with the original simu
 
 ## Publications
 
-- H. E. Djecta et al., *Belief-Aware Decision Transformers for Geosteering* (manuscript): the belief variants,
-  closed-loop evaluation and the comparison with human experts; this repository.
+- H. E. Djecta, S. Alyaev, K. Fossum, R. B. Bratvold, D. Sui, *Belief-Aware Decision Transformers for Geosteering:
+  Sequence Modeling under Geological Uncertainty and Offline-to-Online Adaptation* (manuscript): the belief
+  variants, closed-loop evaluation and the comparison with human experts; this repository.
 - H. E. Djecta et al., *Geosteering Through the Lens of Decision Transformers*, NeurIPS 2025 Workshop: the base
   Decision Transformer, context length and attention heads.
 - H. E. Djecta et al., *Uncertainty-Aware Well Placement: Simulator-Verified Dual-Network Reinforcement Learning
