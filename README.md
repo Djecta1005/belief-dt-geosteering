@@ -17,12 +17,12 @@ The repository contains:
 - a vectorised port of the 2-D geosteering simulator and its DRL + particle-filter agent (the *demonstrator*),
   verified against the original code;
 - the Decision Transformer and its four belief variants;
-- the scripts that generate the dataset, train the models and evaluate them, including a comparison with the human
+- the scripts that train the models and evaluate them, including a comparison with the human
   experts of the Geosteering World Cup 2021.
 
 > **Data.** The data are not included in this repository:
 >
-> - **DT data** (the simulator files and the offline DDRL dataset):
+> - **DT data** (the training dataset, the simulator files and the offline DDRL dataset):
 >   [Hugging Face, `hibatdjecta/geosteering-dt-data`](https://huggingface.co/datasets/hibatdjecta/geosteering-dt-data),
 >   available on request
 > - **Expert data** (Geosteering World Cup 2021):
@@ -64,7 +64,7 @@ environment of the results instead, use `pip install -r requirements.txt && pip 
 For a PyTorch build that matches your CUDA version, install PyTorch first, following
 [pytorch.org](https://pytorch.org/get-started/locally/), then the package.
 
-Then place the data under `data/` (see [`data/README.md`](data/README.md)).
+Then put the data in place (see [`data/README.md`](data/README.md)).
 
 ## Repository layout
 
@@ -98,39 +98,26 @@ Run every script from the repository root.
 
 ## Quick start
 
-A complete run at a tiny size, a few minutes on a CPU, to check the installation and the data:
+A short run to check the installation and the data: one epoch of training (about 6 minutes on 4 CPU cores; use
+`--device cuda` on a GPU) and a test on three wells.
 
 ```bash
-# 1. 30 wells drilled by the demonstrator (2,000 particles instead of 10,000 for speed)
-python scripts/sim/01_build_dataset.py --episodes 30 --particles 2000 --workers 4 \
-    --out artifacts/processed/sim_small.npz
+# 1. train a Coupled model for 1 epoch, checking closed-loop RCR on 3 validation wells
+python scripts/sim/02_train.py --variant coupled --epochs 1 --eval-every 1 --val-wells 3 --device cpu --no-wandb
 
-# 2. train a Coupled model for 2 epochs, checking closed-loop RCR on 3 validation wells after each
-python scripts/sim/02_train.py --variant coupled --epochs 2 --eval-every 1 --val-wells 3 \
-    --device cpu --no-wandb --npz artifacts/processed/sim_small.npz
-
-# 3. drill the test wells with the model and with the demonstrator
-python scripts/sim/03_evaluate.py main --runs 'artifacts/runs_sim/*' --wells 3 --workers 3 \
-    --npz artifacts/processed/sim_small.npz
+# 2. drill 3 test wells with the model and with the demonstrator
+python scripts/sim/03_evaluate.py main --runs 'artifacts/runs_sim/*' --wells 3 --workers 3
 ```
 
-The last step prints the RCR of each model and writes `artifacts/results/main.csv`. A model trained for two epochs on
-30 wells steers poorly; the point is that every step runs.
+The last step prints the RCR of each model and writes `artifacts/results/main.csv`.
 
 ## The full workflow
 
-### 1. Generate the dataset
+The workflow starts from the DT dataset, `artifacts/processed/sim.npz` (see [`data/README.md`](data/README.md)):
+12,000 simulated wells, split 80/10/10 into training, validation and test wells by a fixed seed, so every model is
+tested on the same 1,200 wells.
 
-```bash
-python scripts/sim/01_build_dataset.py --episodes 12000 --workers 24      # -> artifacts/processed/sim.npz
-```
-
-The demonstrator drills 12,000 wells, each with a new random geology, recording at every decision the observation
-(gamma ray and drilling state), the action, the reward and the simulator's true distances to the boundaries. To give
-the returns a range, it acts ε-greedily with ε = 0, 0.1 and 0.2 in turn. The wells are split 80/10/10 into training,
-validation and test wells by a fixed seed, so every model is tested on the same 1,200 wells.
-
-### 2. Train
+### 1. Train
 
 One model:
 
@@ -162,7 +149,7 @@ scripts/sim/train_queue.sh 4 1 1 2        #   every second run on GPU 0, the oth
 
 Finished runs (those with a `meta.json`) are skipped, so the queue can be restarted. Logs go to `artifacts/logs/`.
 
-### 3. Evaluate
+### 2. Evaluate
 
 ```bash
 scripts/sim/evaluate_all.sh                 # every mode below
@@ -187,7 +174,7 @@ python scripts/sim/03_evaluate.py main --runs 'artifacts/runs_sim/*_K20_h2_s*'
 python scripts/sim/03_evaluate.py shift --runs 'artifacts/runs_sim/coupled_K20_h2_s*' --wells 500
 ```
 
-### 4. Compare with human experts
+### 3. Compare with human experts
 
 ```bash
 python scripts/sim/04_evaluate_experts.py --runs 'artifacts/runs_sim/*_K20_h2_s*'

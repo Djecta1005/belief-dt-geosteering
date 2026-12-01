@@ -4,18 +4,20 @@ The data are not included in this repository. They come from two places:
 
 | Data | Where | Goes in |
 |---|---|---|
-| DT data: the simulator files and the offline DDRL dataset | [Hugging Face, `hibatdjecta/geosteering-dt-data`](https://huggingface.co/datasets/hibatdjecta/geosteering-dt-data) (available on request) | `data/iccs-sim/`, `data/ddrl-data/` |
+| DT data: the training dataset, the simulator files and the offline DDRL dataset | [Hugging Face, `hibatdjecta/geosteering-dt-data`](https://huggingface.co/datasets/hibatdjecta/geosteering-dt-data) (available on request) | `artifacts/processed/sim.npz`, `data/iccs-sim/`, `data/ddrl-data/` |
 | Expert data: Geosteering World Cup 2021 | [Zenodo, doi:10.5281/zenodo.15190744](https://doi.org/10.5281/zenodo.15190744) | `data/expert-data/` |
 
-Place the files under `data/` as shown below, or keep them anywhere and point the code to them with
-`export GEOSTEERING_DT_DATA=/path/to/data`. Nothing in `data/` (except this file) is tracked by git.
+The training dataset `sim.npz` (12,000 simulated wells) goes in `artifacts/processed/`, where the scripts look for it;
+elsewhere, pass `--npz /path/to/sim.npz`. Place the other files under `data/` as shown below, or keep them anywhere
+and point the code to them with `export GEOSTEERING_DT_DATA=/path/to/data`. Nothing in `data/` (except this file) is
+tracked by git.
 
 ```
 data/
 ├── iccs-sim/                      # needed by every script in scripts/sim/
 │   ├── gr1.csv                    # the type log: gamma ray (GR) against depth (md)
 │   ├── distribution.json          # kernel density of real dip changes, from which the simulator draws its geology
-│   └── dqn_best5.pth              # the trained DRL agent that, with its particle filter, generates the data
+│   └── dqn_best5.pth              # the trained DRL agent with its particle filter (the demonstrator)
 ├── expert-data/                   # needed by scripts/sim/04_evaluate_experts.py and the offline expert dataset
 │   └── geosteering-no-10000-geosteering-interpretations-and-decisions-47134fd/
 │       └── round1/
@@ -29,12 +31,9 @@ data/
 
 | Pipeline | Files |
 |---|---|
-| Simulator pipeline: build the dataset, train, evaluate (`scripts/sim/01`–`03`) | `iccs-sim/` |
+| Simulator pipeline: train, evaluate (`scripts/sim/02_train.py`, `03_evaluate.py`) | `sim.npz` and `iccs-sim/` |
 | Comparison with human experts (`scripts/sim/04_evaluate_experts.py`) | `iccs-sim/` and `expert-data/` |
 | Offline pipeline on the original DDRL dataset (`scripts/offline/`) | `ddrl-data/`, and `expert-data/` for `--dataset expert` |
-
-The simulator pipeline generates its own training data (`artifacts/processed/sim.npz`) from `iccs-sim/`; no
-recorded dataset is needed.
 
 ## The expert data
 
