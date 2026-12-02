@@ -23,8 +23,7 @@ The repository contains:
 > **Data.** The data are not included in this repository:
 >
 > - **DT data** (the training dataset, the simulator files and the offline DDRL dataset):
->   [Hugging Face, `hibatdjecta/geosteering-dt-data`](https://huggingface.co/datasets/hibatdjecta/geosteering-dt-data),
->   available on request
+>   [Hugging Face, `hibatdjecta/geosteering-dt-data`](https://huggingface.co/datasets/hibatdjecta/geosteering-dt-data)
 > - **Expert data** (Geosteering World Cup 2021):
 >   [Zenodo, doi:10.5281/zenodo.15190744](https://doi.org/10.5281/zenodo.15190744)
 >

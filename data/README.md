@@ -4,7 +4,7 @@ The data are not included in this repository. They come from two places:
 
 | Data | Where | Goes in |
 |---|---|---|
-| DT data: the training dataset, the simulator files and the offline DDRL dataset | [Hugging Face, `hibatdjecta/geosteering-dt-data`](https://huggingface.co/datasets/hibatdjecta/geosteering-dt-data) (available on request) | `artifacts/processed/sim.npz`, `data/iccs-sim/`, `data/ddrl-data/` |
+| DT data: the training dataset, the simulator files and the offline DDRL dataset | [Hugging Face, `hibatdjecta/geosteering-dt-data`](https://huggingface.co/datasets/hibatdjecta/geosteering-dt-data) | `artifacts/processed/sim.npz`, `data/iccs-sim/`, `data/ddrl-data/` |
 | Expert data: Geosteering World Cup 2021 | [Zenodo, doi:10.5281/zenodo.15190744](https://doi.org/10.5281/zenodo.15190744) | `data/expert-data/` |
 
 The training dataset `sim.npz` (12,000 simulated wells) goes in `artifacts/processed/`, where the scripts look for it;
