@@ -50,7 +50,7 @@ Python 3.10 or newer (the results were produced with Python 3.12). A GPU is reco
 runs on CPU cores.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/Djecta1005/belief-dt-geosteering.git
 cd belief-dt-geosteering
 python3 -m venv .venv
 source .venv/bin/activate
