@@ -1,0 +1,60 @@
+--variant dt --seed 0
+--variant parallel --seed 0
+--variant coupled --seed 0
+--variant bottleneck --seed 0
+--variant dt --seed 1
+--variant parallel --seed 1
+--variant coupled --seed 1
+--variant bottleneck --seed 1
+--variant dt --seed 2
+--variant parallel --seed 2
+--variant coupled --seed 2
+--variant bottleneck --seed 2
+--variant dt --seed 3
+--variant parallel --seed 3
+--variant coupled --seed 3
+--variant bottleneck --seed 3
+
+--variant dt --context 1 --seed 0
+--variant dt --context 5 --seed 0
+--variant dt --context 10 --seed 0
+--variant dt --context 1 --seed 1
+--variant dt --context 5 --seed 1
+--variant dt --context 10 --seed 1
+--variant dt --context 1 --seed 2
+--variant dt --context 5 --seed 2
+--variant dt --context 10 --seed 2
+--variant dt --context 1 --seed 3
+--variant dt --context 5 --seed 3
+--variant dt --context 10 --seed 3
+
+--variant dt --heads 4 --seed 0
+--variant dt --heads 4 --seed 1
+--variant dt --heads 4 --seed 2
+--variant dt --heads 4 --seed 3
+
+--variant dt --context 29 --seed 0
+--variant dt --context 29 --seed 1
+--variant dt --context 29 --seed 2
+--variant dt --context 29 --seed 3
+--variant coupled --belief-target pf --seed 0
+--variant coupled --belief-target pf --seed 1
+--variant coupled --belief-target pf --seed 2
+--variant coupled --belief-target pf --seed 3
+
+--variant coupled --belief-vars basedip --epochs 80 --seed 0
+--variant coupled --belief-vars basedip --epochs 80 --seed 1
+--variant coupled --belief-vars basedip --epochs 80 --seed 2
+--variant coupled --belief-vars basedip --epochs 80 --seed 3
+--variant bottleneck --belief-vars basedip --epochs 80 --seed 0
+--variant bottleneck --belief-vars basedip --epochs 80 --seed 1
+--variant bottleneck --belief-vars basedip --epochs 80 --seed 2
+--variant bottleneck --belief-vars basedip --epochs 80 --seed 3
+--variant coupled --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 0
+--variant coupled --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 1
+--variant coupled --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 2
+--variant coupled --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 3
+--variant bottleneck --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 0
+--variant bottleneck --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 1
+--variant bottleneck --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 2
+--variant bottleneck --belief-vars basedip --correction-aware 0.25 --epochs 80 --seed 3
